@@ -148,6 +148,8 @@ app.get("/api/students", verifyToken, (req, res) => {
 
 // POST /api/students
 // Protected endpoint
+// POST /api/students
+// Protected endpoint
 app.post("/api/students", verifyToken, (req, res) => {
 
     const { name, course } = req.body;
@@ -158,10 +160,26 @@ app.post("/api/students", verifyToken, (req, res) => {
         });
     }
 
+    const cleanName = name.trim();
+    const cleanCourse = course.trim();
+
+    // Check if a student with the exact same name AND course already exists
+    const isDuplicate = students.some(
+        (s) =>
+            s.name.toLowerCase() === cleanName.toLowerCase() &&
+            s.course.toLowerCase() === cleanCourse.toLowerCase()
+    );
+
+    if (isDuplicate) {
+        return res.status(409).json({
+            message: "Duplicate student: A student with the same name and course already exists."
+        });
+    }
+
     const newStudent = {
         id: Date.now(),
-        name: name.trim(),
-        course: course.trim()
+        name: cleanName,
+        course: cleanCourse
     };
 
     students.push(newStudent);
@@ -172,6 +190,7 @@ app.post("/api/students", verifyToken, (req, res) => {
     });
 
 });
+
 
 // DELETE /api/students/:id
 // Protected endpoint
