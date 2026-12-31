@@ -17,8 +17,10 @@ if (!process.env.JWT_SECRET) {
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://YOUR-ACTUAL-VERCEL-DOMAIN.vercel.app"
-    ]
+        "https://jwt-student-dxd0p1058-vaishu-hack.vercel.app"
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
 app.use(express.json());
