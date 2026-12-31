@@ -15,13 +15,15 @@ if (!process.env.JWT_SECRET) {
 
 // Middleware
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://jwt-student-dxd0p1058-vaishu-hack.vercel.app"
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+  origin: [
+    'https://jwt-student-app-eta.vercel.app',
+    'https://jwt-student-app-ar6u.onrender.com',
+    'http://localhost:5173'
+  ],
+  credentials: true
 }));
+
+
 
 app.use(express.json());
 
